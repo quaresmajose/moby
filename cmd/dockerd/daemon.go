@@ -524,6 +524,12 @@ func loadDaemonCliConfig(opts *daemonOptions) (*config.Config, error) {
 	}
 	opts.setDefaultOptions()
 
+	// UNIX: use default system daemon config file if provided is not available
+	defaultSystemDaemonConfigFile := "/usr/lib/docker/daemon.json"
+	if _, err := os.Stat(opts.configFile); os.IsNotExist(err) {
+		opts.configFile = defaultSystemDaemonConfigFile
+	}
+
 	conf := opts.daemonConfig
 	flags := opts.flags
 	conf.Debug = opts.Debug
