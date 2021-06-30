@@ -123,7 +123,7 @@ func v2AuthHTTPClient(endpoint *url.URL, authTransport http.RoundTripper, modifi
 
 	return &http.Client{
 		Transport: transport.NewTransport(authTransport, modifiers...),
-		Timeout:   15 * time.Second,
+		Timeout:   60 * time.Second,
 	}, nil
 }
 
@@ -181,7 +181,7 @@ func (err PingResponseError) Error() string {
 func PingV2Registry(endpoint *url.URL, authTransport http.RoundTripper) (challenge.Manager, error) {
 	pingClient := &http.Client{
 		Transport: authTransport,
-		Timeout:   15 * time.Second,
+		Timeout:   60 * time.Second,
 	}
 	endpointStr := strings.TrimRight(endpoint.String(), "/") + "/v2/"
 	req, err := http.NewRequest(http.MethodGet, endpointStr, http.NoBody)
