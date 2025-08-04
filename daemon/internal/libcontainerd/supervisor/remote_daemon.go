@@ -25,9 +25,9 @@ import (
 
 const (
 	maxConnectionRetryCount = 3
-	healthCheckTimeout      = 3 * time.Second
-	shutdownTimeout         = 15 * time.Second
-	startupTimeout          = 15 * time.Second
+	healthCheckTimeout      = 6 * time.Second
+	shutdownTimeout         = 30 * time.Second
+	startupTimeout          = 30 * time.Second
 	configFile              = "containerd.toml"
 	pidFile                 = "containerd.pid"
 )
